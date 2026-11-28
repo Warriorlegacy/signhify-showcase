@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sooner × Signhify — 3D Dubai Property Viewer (sample)</title>
+<style>
+  :root { --emerald:#20D68A; --ink:#0b0f14; --panel:#12181f; --line:#22303c; --text:#e8eef2; --muted:#9fb0bd; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body { background:var(--ink); color:var(--text); font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; overflow:hidden; }
+  #scene { position:fixed; inset:0; }
+  #scene canvas { display:block; }
+  .hud { position:fixed; z-index:5; }
+  .card { background:rgba(14,19,25,.88); border:1px solid var(--line); border-radius:14px; backdrop-filter:blur(6px); }
+  #title { top:16px; left:16px; padding:14px 16px; max-width:340px; }
+  #title h1 { font-size:18px; line-height:1.25; }
+  #title h1 span { color:var(--emerald); }
+  #title p { color:var(--muted); font-size:12.5px; line-height:1.5; margin-top:6px; }
+  #fps { top:16px; right:16px; padding:8px 12px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  #fps b { color:var(--emerald); font-size:15px; }
+  #controls { left:16px; bottom:16px; padding:12px; display:flex; flex-direction:column; gap:10px; width:300px; }
+  #controls .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { border:1px solid var(--line); background:#1a232c; color:var(--text); border-radius:9px; padding:8px 11px; font-size:13px; cursor:pointer; }
+  .btn:hover { border-color:var(--emerald); }
+  .btn.active { background:var(--emerald); color:#06281a; border-color:var(--emerald); font-weight:700; }
+  #floorInfo { font-size:13px; line-height:1.5; color:var(--muted); }
+  #floorInfo b { color:var(--text); }
+  #calc { right:16px; bottom:16px; padding:14px 16px; width:320px; }
+  #calc h2 { font-size:15px; margin-bottom:2px; }
+  #calc .sub { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  #calc label { font-size:12px; color:var(--muted); display:block; margin:8px 0 4px; }
+  #calc input[type=range] { width:100%; accent-color:var(--emerald); }
+  #calc select { width:100%; background:#1a232c; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px; font-size:13px; }
+  .nums { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .num { background:#0d1319; border:1px solid var(--line); border-radius:10px; padding:9px 10px; }
+  .num .k { font-size:11px; color:var(--muted); }
+  .num .v { font-size:16px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .num.good .v { color:var(--emerald); }
+  #calc .fine { font-size:11px; color:var(--muted); margin-top:10px; line-height:1.5; }
+  #communities { left:50%; transform:translateX(-50%); bottom:16px; padding:8px 12px; font-size:12px; color:var(--muted); white-space:nowrap; max-width:calc(100vw - 680px); overflow:hidden; text-overflow:ellipsis; }
+  #communities b { color:var(--text); }
+  #foot { position:fixed; z-index:5; right:16px; top:64px; font-size:11px; color:var(--muted); text-align:right; line-height:1.5; }
+  #foot a { color:var(--emerald); text-decoration:none; }
+  @media (max-width:900px) {
+    #communities { display:none; }
+    #calc { width:calc(100vw - 32px); right:16px; bottom:16px; }
+    #controls { width:calc(100vw - 32px); bottom:auto; top:132px; }
+    #title { max-width:calc(100vw - 32px); }
+    #foot { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<div class="hud card" id="title">
+  <h1>See your Dubai home in 3D, <span>sooner.</span></h1>
+  <p>White-label 60 FPS WebGL property viewer — a Signhify sample for Sooner. Drag to orbit, scroll to zoom, pick a floor band and test the 10% down-payment model live.</p>
+</div>
+
+<div class="hud card" id="fps">FPS <b id="fpsVal">—</b> · target 60</div>
+
+<div id="foot">Sample only — illustrative layout,<br>not a live Sooner listing.<br>Built by <a href="https://signhify.dpdns.org" target="_blank" rel="noopener">Signhify Studio</a></div>
+
+<div class="hud card" id="controls">
+  <div class="row" id="floorBtns">
+    <button class="btn active" data-floor="all">Whole tower</button>
+    <button class="btn" data-floor="low">Floors 1–10</button>
+    <button class="btn" data-floor="mid">Floors 11–25</button>
+    <button class="btn" data-floor="high">Floors 26–35 · Sky</button>
+  </div>
+  <div class="row">
+    <button class="btn active" id="dayBtn">☀ Day</button>
+    <button class="btn" id="duskBtn">🌆 Dusk</button>
+    <button class="btn active" id="spinBtn">⟳ Auto-orbit: on</button>
+  </div>
+  <div id="floorInfo"><b>Whole tower</b> — 35 storeys, sample layout. Pick a band to highlight it; the calculator on the right prices the same home with and without Sooner's 10% model.</div>
+</div>
+
+<div class="hud card" id="calc">
+  <h2>10% down, not 20%</h2>
+  <div class="sub">Sooner's model: you pay 10% on day one, Sooner covers the other 10% — repaid monthly over up to 60 months.</div>
+  <label for="budget">Home budget — <b id="budgetLabel" style="color:var(--text)">AED 2,500,000</b></label>
+  <input type="range" id="budget" min="1000000" max="20000000" step="100000" value="2500000">
+  <label for="term">Repay Sooner's share over</label>
+  <select id="term">
+    <option value="12">12 months</option>
+    <option value="24">24 months</option>
+    <option value="36">36 months</option>
+    <option value="48">48 months</option>
+    <option value="60" selected>60 months</option>
+  </select>
+  <div class="nums">
+    <div class="num"><div class="k">Day one — without Sooner (20%)</div><div class="v" id="withoutVal">AED 500,000</div></div>
+    <div class="num good"><div class="k">Day one — with Sooner (10%)</div><div class="v" id="withVal">AED 250,000</div></div>
+    <div class="num good"><div class="k">Sooner covers on day one</div><div class="v" id="coverVal">AED 250,000</div></div>
+    <div class="num"><div class="k">Repay to Sooner / month</div><div class="v" id="monthlyVal">AED 4,167</div></div>
+  </div>
+  <div class="fine">Illustrative — excludes fees and mortgage. Example matches Sooner's own calculator: AED 2.5M home → AED 500K vs AED 250K upfront. Full breakdown at joinsooner.com. Licensed by the Dubai Land Department.</div>
+</div>
+
+<div class="hud card" id="communities"><b>10,000+ eligible homes</b> · Dubai Hills Estate · Dubai Marina · Dubai South · Jumeirah Village Circle · Al Furjan · Damac Lagoons</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const container = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc7e8);
+scene.fog = new THREE.Fog(0x9fc7e8, 60, 160);
+
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth/window.innerHeight, 0.1, 500);
+camera.position.set(26, 22, 34);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 12, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 12;
+controls.maxDistance = 90;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.7;
+
+// Lights
+const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x3a4a3a, 0.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2d8, 1.6);
+sun.position.set(30, 45, 20);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -40; sun.shadow.camera.right = 40;
+sun.shadow.camera.top = 40; sun.shadow.camera.bottom = -40;
+scene.add(sun);
+
+// Ground
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(220, 220),
+  new THREE.MeshStandardMaterial({ color:0x2e4a3a, roughness:1 })
+);
+ground.rotation.x = -Math.PI/2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Plaza
+const plaza = new THREE.Mesh(
+  new THREE.CylinderGeometry(16, 16, 0.4, 48),
+  new THREE.MeshStandardMaterial({ color:0x8a8f96, roughness:0.9 })
+);
+plaza.position.y = 0.2; plaza.receiveShadow = true;
+scene.add(plaza);
+
+// Window texture for the tower
+function windowTexture(litRatio) {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#20262e'; g.fillRect(0, 0, 64, 256);
+  for (let y = 6; y < 250; y += 12) {
+    for (let x = 6; x < 58; x += 12) {
+      g.fillStyle = Math.random() < litRatio ? '#ffd98a' : '#3d4c5c';
+      g.fillRect(x, y, 8, 7);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Main tower — 35 storeys
+const towerMat = new THREE.MeshStandardMaterial({ map:windowTexture(0.35), roughness:0.6, metalness:0.15 });
+const tower = new THREE.Mesh(new THREE.BoxGeometry(10, 35, 10), towerMat);
+tower.position.y = 17.5; tower.castShadow = true; tower.receiveShadow = true;
+scene.add(tower);
+// Crown
+const crown = new THREE.Mesh(
+  new THREE.BoxGeometry(6, 1.6, 6),
+  new THREE.MeshStandardMaterial({ color:0x20D68A, emissive:0x20D68A, emissiveIntensity:0.7, roughness:0.4 })
+);
+crown.position.y = 36.3; crown.castShadow = true;
+scene.add(crown);
+
+// Surrounding skyline
+const skylineMat = new THREE.MeshStandardMaterial({ color:0x5a6b7a, roughness:0.8 });
+const skylineMat2 = new THREE.MeshStandardMaterial({ color:0x46586a, roughness:0.8 });
+const spots = [[-18,-10,7,14],[18,-14,8,18],[-20,12,6,10],[20,10,9,22],[-9,-20,7,12],[12,20,6,9],[-26,-2,5,8],[26,2,5,11]];
+spots.forEach(([x,z,w,h], i) => {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), i % 2 ? skylineMat : skylineMat2);
+  b.position.set(x, h/2, z); b.castShadow = true; b.receiveShadow = true;
+  scene.add(b);
+});
+
+// Floor highlight band
+const band = new THREE.Mesh(
+  new THREE.BoxGeometry(10.6, 1, 10.6),
+  new THREE.MeshBasicMaterial({ color:0x20D68A, transparent:true, opacity:0.0 })
+);
+band.position.y = 17.5;
+scene.add(band);
+const bandTop = new THREE.Mesh(
+  new THREE.BoxGeometry(10.6, 0.15, 10.6),
+  new THREE.MeshBasicMaterial({ color:0x20D68A, transparent:true, opacity:0.0 })
+);
+scene.add(bandTop);
+
+const FLOORS = {
+  all:  { y:17.5, h:35,  label:'<b>Whole tower</b> — 35 storeys, sample layout. Pick a band to highlight it; the calculator on the right prices the same home with and without Sooner's 10% model.', note:'Whole tower' },
+  low:  { y:5,   h:10,  label:'<b>Floors 1–10</b> — garden-facing apartments, sample layout. Same 10% model applies: on an AED 2.5M home, AED 250K on day one instead of AED 500K.', note:'Floors 1–10' },
+  mid:  { y:18,  h:15,  label:'<b>Floors 11–25</b> — city-view apartments, sample layout. Sooner checks each home against recent DLD transaction data before supporting it.', note:'Floors 11–25' },
+  high: { y:30.5,h:10,  label:'<b>Floors 26–35 · Sky</b> — top-floor apartments, sample layout. Keys in hand in as little as two weeks once pre-approval and viewing are done.', note:'Floors 26–35' }
+};
+const floorInfo = document.getElementById('floorInfo');
+function setFloor(key) {
+  const f = FLOORS[key];
+  band.material.opacity = key === 'all' ? 0.0 : 0.28;
+  bandTop.material.opacity = key === 'all' ? 0.0 : 0.9;
+  band.scale.y = f.h; band.position.y = f.y;
+  bandTop.position.y = f.y + f.h/2;
+  floorInfo.innerHTML = f.label;
+  document.querySelectorAll('#floorBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.floor === key));
+}
+document.querySelectorAll('#floorBtns .btn').forEach(b => b.addEventListener('click', () => setFloor(b.dataset.floor)));
+
+// Day / dusk
+const dayBtn = document.getElementById('dayBtn');
+const duskBtn = document.getElementById('duskBtn');
+function setDay() {
+  scene.background.set(0x9fc7e8); scene.fog.color.set(0x9fc7e8);
+  hemi.intensity = 0.9; sun.intensity = 1.6; sun.color.set(0xfff2d8);
+  dayBtn.classList.add('active'); duskBtn.classList.remove('active');
+}
+function setDusk() {
+  scene.background.set(0x1c2733); scene.fog.color.set(0x1c2733);
+  hemi.intensity = 0.35; sun.intensity = 0.5; sun.color.set(0xff9a5c);
+  duskBtn.classList.add('active'); dayBtn.classList.remove('active');
+}
+dayBtn.addEventListener('click', setDay);
+duskBtn.addEventListener('click', setDusk);
+
+// Auto-orbit toggle
+const spinBtn = document.getElementById('spinBtn');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.textContent = controls.autoRotate ? '⟳ Auto-orbit: on' : '⟳ Auto-orbit: off';
+  spinBtn.classList.toggle('active', controls.autoRotate);
+});
+
+// Calculator
+const fmt = n => 'AED ' + Math.round(n).toLocaleString('en-US');
+const budget = document.getElementById('budget');
+const term = document.getElementById('term');
+function updateCalc() {
+  const price = +budget.value, months = +term.value;
+  document.getElementById('budgetLabel').textContent = fmt(price);
+  document.getElementById('withoutVal').textContent = fmt(price * 0.20);
+  document.getElementById('withVal').textContent = fmt(price * 0.10);
+  document.getElementById('coverVal').textContent = fmt(price * 0.10);
+  document.getElementById('monthlyVal').textContent = fmt(price * 0.10 / months);
+}
+budget.addEventListener('input', updateCalc);
+term.addEventListener('change', updateCalc);
+updateCalc();
+
+// FPS meter + render loop
+const fpsVal = document.getElementById('fpsVal');
+let frames = 0, lastT = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  controls.update();
+  renderer.render(scene, camera);
+  frames++;
+  if (now - lastT >= 1000) {
+    fpsVal.textContent = Math.round(frames * 1000 / (now - lastT));
+    frames = 0; lastT = now;
+  }
+}
+requestAnimationFrame(loop);
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
