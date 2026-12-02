@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for Acute Vision, Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f7f0f7;color:#241428}
+  header{background:#581c87;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+  p.sub{color:#5b4a61;margin:0 0 14px;font-size:15px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #ddcbe8;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#7e22ce}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid #e2d3ea;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#5b4a61}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #ddcbe8;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#7e22ce;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid #e2d3ea;border-radius:10px;padding:12px;font-size:13px}
+  .step b{display:block;font-size:14px;margin-bottom:4px;color:#7e22ce}
+  .cand{border:1px solid #e2d3ea;border-radius:10px;padding:12px;margin-top:10px;background:#fdfbfe}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#7e22ce}
+  .bar{height:8px;background:#e9dcf2;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#7e22ce;border-radius:99px}
+  .tags{font-size:12px;color:#5b4a61}
+  .tags b{color:#241428}
+  .note{font-size:12px;color:#7d6b84}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#7d6b84}
+  footer a{color:#7e22ce}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Acute Vision</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Leadership hiring moves fast. Your shortlist should keep up.</h1>
+      <p class="sub">A demo portal built for <b>Acute Vision, Noida</b> &mdash; an executive search and staffing firm placing middle, senior and C-suite talent. When a client asks for a Supply Chain Manager or a CXO, the shortlist has to be sharp, scored and ready to share.</p>
+      <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Noida &middot; executive search &amp; staffing</span></div>
+      <div class="panel">
+        <h2>What we saw</h2>
+        <p>Executive mandates are confidential, detailed and time-sensitive &mdash; yet CVs and client briefs still travel through static forms and manual WhatsApp threads, with no instant JD-to-CV scoring. This portal keeps the brief in one place, scores every CV against it, and lets you send the client a ranked shortlist with the reasoning attached &mdash; no reading pile, no delay.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 &middot; Brief in once</b>The client posts the mandate through one intake link &mdash; role, skills, experience, openings.</div>
+        <div class="step"><b>2 &middot; CVs scored</b>The parser reads each CV and ranks it against the brief, with the reason shown next to the score.</div>
+        <div class="step"><b>3 &middot; Shortlist out</b>The top candidates go to the client on WhatsApp in one tap &mdash; name, score, why they fit.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Try the demo</h2>
+      <p>Pick a sample mandate, then score the sample CVs against it. Demo scoring on sample data &mdash; your real CVs plug in here.</p>
+      <label for="role">Mandate (sample)</label>
+      <select id="role">
+        <option>Supply Chain Manager &mdash; Ahmedabad</option>
+        <option>Digital Marketing Executive &mdash; Noida</option>
+        <option>Assistant Store Manager &mdash; Mumbai</option>
+      </select>
+      <label for="skills">Must-have skills</label>
+      <input id="skills" value="Supply chain planning, vendor management, ERP">
+      <label for="exp">Experience needed</label>
+      <select id="exp"><option>1&ndash;3 years</option><option>3&ndash;5 years</option><option selected>5&ndash;8 years</option></select>
+      <label for="openings">Openings</label>
+      <input id="openings" type="number" value="2" min="1" max="50">
+      <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Acute Vision, Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "918588835352";
+var DATA = {
+  "Supply Chain Manager \u2014 Ahmedabad": [
+    {name:"Rajesh Khanna", edu:"MBA Operations", exp:"6.5 yrs", score:91, skills:"Supply planning, vendor management, SAP", why:"Six and a half years running end-to-end supply ops; SAP planning already in daily use."},
+    {name:"Sunita Menon", edu:"B.E. + PGDM", exp:"5.8 yrs", score:87, skills:"Logistics, inventory control, ERP", why:"Strong on inventory turns and logistics costs; vendor negotiation is the lighter area."},
+    {name:"Farhan Ahmed", edu:"MBA SCM", exp:"7.2 yrs", score:82, skills:"Procurement, warehousing, team leadership", why:"Deep procurement and warehousing experience; ERP reporting depth is basic."}
+  ],
+  "Digital Marketing Executive \u2014 Noida": [
+    {name:"Riya Kapoor", edu:"BBA Marketing", exp:"2.6 yrs", score:90, skills:"SEO, Google Ads, social campaigns", why:"Two and a half years running paid and organic campaigns with clean reporting."},
+    {name:"Nikhil Bansal", edu:"B.Com + Digital cert", exp:"1.8 yrs", score:85, skills:"Content, Meta Ads, analytics", why:"Good on content and Meta Ads; SEO technical depth is still growing."},
+    {name:"Aisha Khan", edu:"B.A. + SEO cert", exp:"3.1 yrs", score:79, skills:"SEO, email marketing, Canva", why:"Solid SEO and email work; paid-media experience is the gap to coach."}
+  ],
+  "Assistant Store Manager \u2014 Mumbai": [
+    {name:"Suresh Pillai", edu:"B.Com", exp:"4.6 yrs", score:89, skills:"Store ops, team handling, billing", why:"Four and a half years running store floors; shrinkage control already handled."},
+    {name:"Divya Reddy", edu:"BBA Retail", exp:"3.9 yrs", score:84, skills:"Visual merchandising, POS, rosters", why:"Strong on merchandising and rosters; P&L ownership is still developing."},
+    {name:"Manish Tiwari", edu:"B.Com", exp:"5.4 yrs", score:78, skills:"Inventory, customer service, cash handling", why:"Experienced in inventory and cash discipline; team coaching is the lighter area."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<h2 style='font-size:17px;margin:14px 0 4px'>Ranked shortlist &mdash; " + role + "</h2><p class='note'>Demo scoring on sample CVs: skills match + experience fit + location.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; " + (role.indexOf("Ahmedabad") !== -1 ? "Ahmedabad" : role.indexOf("Mumbai") !== -1 ? "Mumbai" : "Noida") + "</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for Acute Vision";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>

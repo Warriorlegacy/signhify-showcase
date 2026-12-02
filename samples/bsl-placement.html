@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for BSL Placement Private Limited, Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fdf6ec;color:#26190c}
+  header{background:#9a3412;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+  p.sub{color:#6b5844;margin:0 0 14px;font-size:15px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #e8d5bd;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#c2410c}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid #ecdcc4;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#6b5844}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #e8d5bd;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#c2410c;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid #ecdcc4;border-radius:10px;padding:12px;font-size:13px}
+  .step b{display:block;font-size:14px;margin-bottom:4px;color:#c2410c}
+  .cand{border:1px solid #ecdcc4;border-radius:10px;padding:12px;margin-top:10px;background:#fffdf8}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#c2410c}
+  .bar{height:8px;background:#f2e3cd;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#c2410c;border-radius:99px}
+  .tags{font-size:12px;color:#6b5844}
+  .tags b{color:#26190c}
+  .note{font-size:12px;color:#8a7a66}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#8a7a66}
+  footer a{color:#c2410c}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; BSL Placement Private Limited</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>One mandate in, a ranked shortlist out &mdash; across IT, BFSI and BPO.</h1>
+      <p class="sub">A demo portal built for <b>BSL Placement Private Limited, Noida</b> &mdash; a multi-sector consultancy hiring for IT, investment banking, analytics, pharma, manufacturing and voice operations. One brief, one scored list, whatever the sector.</p>
+      <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Noida &middot; IT / BFSI / BPO hiring</span></div>
+      <div class="panel">
+        <h2>What we saw</h2>
+        <p>When one team covers investment banking, analytics, healthcare and BPO voice, every mandate speaks a different language &mdash; yet the CVs still arrive through static forms and manual WhatsApp threads, with no instant JD-to-CV scoring. This portal reads the brief in the client's own terms, scores each CV against it, and hands you a shortlist you can forward in one tap.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 &middot; Brief in once</b>The client posts the mandate through one intake link &mdash; role, skills, experience, openings.</div>
+        <div class="step"><b>2 &middot; CVs scored</b>The parser reads each CV and ranks it against the brief, with the reason shown next to the score.</div>
+        <div class="step"><b>3 &middot; Shortlist out</b>The top candidates go to the client on WhatsApp in one tap &mdash; name, score, why they fit.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Try the demo</h2>
+      <p>Pick a sample mandate, then score the sample CVs against it. Demo scoring on sample data &mdash; your real CVs plug in here.</p>
+      <label for="role">Mandate (sample)</label>
+      <select id="role">
+        <option>Investment Banking Analyst &mdash; Noida</option>
+        <option>Actuarial Analyst &mdash; Noida</option>
+        <option>Voice Process Executive &mdash; Noida</option>
+      </select>
+      <label for="skills">Must-have skills</label>
+      <input id="skills" value="Financial modelling, Excel, client communication">
+      <label for="exp">Experience needed</label>
+      <select id="exp"><option>0&ndash;2 years</option><option selected>1&ndash;3 years</option><option>3&ndash;5 years</option></select>
+      <label for="openings">Openings</label>
+      <input id="openings" type="number" value="3" min="1" max="50">
+      <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for BSL Placement Private Limited, Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "919910560111";
+var DATA = {
+  "Investment Banking Analyst \u2014 Noida": [
+    {name:"Rohan Malhotra", edu:"B.Com + CFA L1", exp:"2.2 yrs", score:91, skills:"Financial modelling, Excel, pitch decks", why:"Two years building models and decks; CFA Level 1 already cleared."},
+    {name:"Ananya Iyer", edu:"BBA Finance", exp:"1.9 yrs", score:87, skills:"Valuation, Excel, client calls", why:"Strong on valuation basics and client-facing calls; modelling speed still building."},
+    {name:"Dev Patel", edu:"MBA Finance", exp:"3.0 yrs", score:80, skills:"Research, PowerPoint, sector tracking", why:"Solid research grounding; hands-on deal modelling is the gap to close."}
+  ],
+  "Actuarial Analyst \u2014 Noida": [
+    {name:"Meera Nair", edu:"B.Sc Maths", exp:"2.4 yrs", score:90, skills:"Actuarial exams (3 cleared), R, Excel", why:"Three actuarial papers cleared and daily R work on pricing models."},
+    {name:"Kabir Shah", edu:"B.Stat", exp:"1.7 yrs", score:85, skills:"Statistics, SQL, Excel", why:"Strong statistical base and clean SQL; exam progress is one paper behind the brief."},
+    {name:"Nidhi Agarwal", edu:"B.Com", exp:"2.8 yrs", score:78, skills:"Insurance ops, Excel, documentation", why:"Experienced in insurance back-office work; actuarial exam track is early."}
+  ],
+  "Voice Process Executive \u2014 Noida": [
+    {name:"Yash Thakur", edu:"B.A.", exp:"1.5 yrs", score:88, skills:"Spoken English, CRM, night-shift ready", why:"A year and a half on international voice; clear accent and steady CSAT."},
+    {name:"Priya Desai", edu:"B.Com", exp:"2.1 yrs", score:84, skills:"Hindi + English, typing 30 wpm", why:"Reliable on bilingual queues; upsell scripting needs a week of coaching."},
+    {name:"Aman Sheikh", edu:"12th + Diploma", exp:"1.0 yr", score:74, skills:"Hindi voice, fresher-friendly", why:"Energetic fresher with good Hindi voice; English fluency is still building."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<h2 style='font-size:17px;margin:14px 0 4px'>Ranked shortlist &mdash; " + role + "</h2><p class='note'>Demo scoring on sample CVs: skills match + experience fit + location.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; Noida</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for BSL Placement Private Limited";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>
