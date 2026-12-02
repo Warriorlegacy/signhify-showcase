@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for Forever Placement Services, Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f6f5;color:#16211e}
+  header{background:#134e4a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+  p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #cbd8d4;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#0f766e}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#4b5a56}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+  .step b{display:block;font-size:14px;margin-bottom:4px;color:#0f766e}
+  .cand{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#0f766e}
+  .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#0f766e;border-radius:99px}
+  .tags{font-size:12px;color:#4b5a56}
+  .tags b{color:#16211e}
+  .note{font-size:12px;color:#6b7a76}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+  footer a{color:#0f766e}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Forever Placement Services</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>From CV pile to client-ready shortlist &mdash; before your first call.</h1>
+      <p class="sub">A demo portal built for <b>Forever Placement Services, Noida</b>. A client sends the brief, every CV is scored against it, and the ranked shortlist goes out on WhatsApp. Try it with the sample mandates on the right.</p>
+      <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Noida &middot; IT / ITES &amp; BPO hiring</span></div>
+      <div class="panel">
+        <h2>What we saw</h2>
+        <p>Mandates and CVs arrive through static forms and long WhatsApp threads &mdash; and someone has to read every CV before the client hears back. This portal takes that reading off your desk: the brief comes in once, the parser scores each CV, and you forward a shortlist with the scores attached.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 &middot; Brief in once</b>The client posts the mandate through one intake link &mdash; role, skills, experience, openings.</div>
+        <div class="step"><b>2 &middot; CVs scored</b>The parser reads each CV and ranks it against the brief, with the reason shown next to the score.</div>
+        <div class="step"><b>3 &middot; Shortlist out</b>The top candidates go to the client on WhatsApp in one tap &mdash; name, score, why they fit.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Try the demo</h2>
+      <p>Pick a sample mandate, then score the sample CVs against it. Demo scoring on sample data &mdash; your real CVs plug in here.</p>
+      <label for="role">Mandate (sample)</label>
+      <select id="role">
+        <option>Customer Support Executive &mdash; Noida</option>
+        <option>Field Sales Executive &mdash; Noida</option>
+        <option>Back Office Executive &mdash; Noida</option>
+      </select>
+      <label for="skills">Must-have skills</label>
+      <input id="skills" value="Spoken English &amp; Hindi, CRM, typing speed">
+      <label for="exp">Experience needed</label>
+      <select id="exp"><option>0&ndash;2 years</option><option selected>1&ndash;3 years</option><option>3&ndash;5 years</option></select>
+      <label for="openings">Openings</label>
+      <input id="openings" type="number" value="4" min="1" max="50">
+      <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Forever Placement Services, Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "919650266861";
+var DATA = {
+  "Customer Support Executive \u2014 Noida": [
+    {name:"Aarav Mehta", edu:"B.Com", exp:"2.1 yrs", score:92, skills:"English + Hindi, CRM, typing 32 wpm", why:"Two years on a Noida support desk; CRM already in daily use."},
+    {name:"Simran Kaur", edu:"BBA", exp:"1.4 yrs", score:87, skills:"Spoken English, CRM, MS Excel", why:"Clear spoken English and a year of ticket handling; typing speed still building."},
+    {name:"Rohit Yadav", edu:"12th + Diploma", exp:"3.0 yrs", score:78, skills:"Hindi, typing, night-shift ready", why:"Solid Hindi support experience; written English is the gap to coach."}
+  ],
+  "Field Sales Executive \u2014 Noida": [
+    {name:"Neha Sharma", edu:"BBA", exp:"2.4 yrs", score:90, skills:"Two-wheeler, Noida routes, CRM", why:"Has covered Noida sectors before and closes follow-ups on the same day."},
+    {name:"Karan Bisht", edu:"B.Com", exp:"3.1 yrs", score:84, skills:"Field sales, lead follow-up", why:"Three years of field work; CRM logging is inconsistent."},
+    {name:"Ankit Verma", edu:"B.A.", exp:"1.2 yrs", score:73, skills:"Hindi, bike, fresher-friendly", why:"Energetic fresher with a bike; needs a week of product training."}
+  ],
+  "Back Office Executive \u2014 Noida": [
+    {name:"Pooja Rani", edu:"B.Com", exp:"2.7 yrs", score:89, skills:"Excel, data entry 38 wpm, Tally", why:"Fast, accurate data entry and Tally billing already handled."},
+    {name:"Deepak Singh", edu:"BCA", exp:"1.9 yrs", score:82, skills:"Excel, email handling", why:"Good with sheets and mail; Tally exposure is basic."},
+    {name:"Ritu Malhotra", edu:"B.Sc", exp:"1.0 yr", score:75, skills:"Data entry, Hindi typing", why:"Careful with records; speed is below the brief for now."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<h2 style='font-size:17px;margin:14px 0 4px'>Ranked shortlist &mdash; " + role + "</h2><p class='note'>Demo scoring on sample CVs: skills match + experience fit + location.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; Noida</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for Forever Placement Services";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>

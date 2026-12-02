@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for Resources Global Placement (RGP), Greater Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7ec;color:#1c2410}
+  header{background:#1a2e05;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:27px;margin:8px 0 4px;line-height:1.2}
+  p.sub{color:#4c5a2e;margin:0 0 14px;font-size:15px;max-width:720px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #ccd6ae;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#3f6212}
+  .strip{background:#3f6212;color:#fff;border-radius:12px;padding:14px 16px;font-size:14px;margin:0 0 14px}
+  .strip b{font-size:15px}
+  .panel{background:#fff;border:1px solid #d8dfc2;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#4c5a2e}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #ccd6ae;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#3f6212;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid #d8dfc2;border-radius:10px;padding:12px;font-size:13px}
+  .step b{display:block;font-size:14px;margin-bottom:4px;color:#3f6212}
+  .cand{border:1px solid #d8dfc2;border-radius:10px;padding:12px;margin-top:10px;background:#fcfff5}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#3f6212}
+  .bar{height:8px;background:#e4e9d2;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#3f6212;border-radius:99px}
+  .tags{font-size:12px;color:#4c5a2e}
+  .tags b{color:#1c2410}
+  .note{font-size:12px;color:#6d7a4e}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6d7a4e}
+  footer a{color:#3f6212}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Resources Global Placement (RGP)</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <h1>A hiring desk that works &mdash; even without a website.</h1>
+  <p class="sub">A demo built for <b>Resources Global Placement (RGP), Greater Noida</b>. Your work is visible on Google Maps today; this portal gives you one link to send every client and every candidate &mdash; briefs in, scored shortlists out.</p>
+  <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Greater Noida &middot; Industrial &amp; logistics hiring</span></div>
+  <div class="strip"><b>One link for everything.</b> Clients post a brief, candidates upload CVs, and the shortlist goes back on WhatsApp with scores. Built for the Greater Noida industrial belt &mdash; Ecotech, Kasna, Surajpur.</div>
+  <div class="cards">
+    <div class="panel">
+      <h2>Employer brief &mdash; try it</h2>
+      <p>Without a website, every mandate and CV moves through WhatsApp threads and phone calls &mdash; and nothing is scored until someone reads it. This intake is the front door.</p>
+      <label for="role">Mandate (sample)</label>
+      <select id="role">
+        <option>Warehouse Supervisor &mdash; Greater Noida</option>
+        <option>Production Supervisor &mdash; Greater Noida</option>
+        <option>Delivery Executive &mdash; Greater Noida</option>
+      </select>
+      <label for="skills">Must-have skills</label>
+      <input id="skills" value="Inventory, WMS, team handling">
+      <label for="exp">Experience needed</label>
+      <select id="exp"><option>0&ndash;2 years</option><option selected>2&ndash;5 years</option><option>5+ years</option></select>
+      <label for="openings">Openings</label>
+      <input id="openings" type="number" value="5" min="1" max="50">
+      <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+    </div>
+    <div class="panel">
+      <h2>Ranked shortlist</h2>
+      <p class="note">Demo scoring on sample CVs: skills match + experience fit + location.</p>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 &middot; Share one portal link</b>Clients post briefs, candidates upload CVs. No website needed &mdash; the portal is the website.</div>
+    <div class="step"><b>2 &middot; CVs scored</b>The parser ranks each CV against the brief, with the reason next to the score.</div>
+    <div class="step"><b>3 &middot; Shortlist on WhatsApp</b>The top candidates go back to the client as one WhatsApp message &mdash; name, score, why.</div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Resources Global Placement (RGP), Greater Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "917503457409";
+var DATA = {
+  "Warehouse Supervisor \u2014 Greater Noida": [
+    {name:"Sunil Kumar", edu:"ITI", exp:"5.0 yrs", score:91, skills:"Inventory, WMS, team of 12", why:"Five years running a warehouse floor; WMS is daily work."},
+    {name:"Manish Tiwari", edu:"Diploma", exp:"3.8 yrs", score:86, skills:"Dispatch, stock audit, Excel", why:"Strong on dispatch and audits; team size handled is smaller."},
+    {name:"Rekha Devi", edu:"12th", exp:"2.2 yrs", score:77, skills:"Packing, inventory counts", why:"Careful with counts; supervision experience is still early."}
+  ],
+  "Production Supervisor \u2014 Greater Noida": [
+    {name:"Amit Patel", edu:"Diploma", exp:"4.2 yrs", score:89, skills:"Line supervision, QC, shift handling", why:"Has run a line and a shift; QC reporting is documented."},
+    {name:"Suresh Yadav", edu:"ITI", exp:"3.5 yrs", score:82, skills:"Machine ops, safety, reporting", why:"Solid on machines and safety; shift handling is partial."},
+    {name:"Pawan Kumar", edu:"12th", exp:"2.0 yrs", score:73, skills:"Assembly, QC checks", why:"Good on assembly and checks; supervision is new."}
+  ],
+  "Delivery Executive \u2014 Greater Noida": [
+    {name:"Rahul Singh", edu:"12th", exp:"2.6 yrs", score:88, skills:"Two-wheeler, Greater Noida routes, UPI", why:"Knows the sectors and collects payments cleanly."},
+    {name:"Vikas Gupta", edu:"10th", exp:"1.9 yrs", score:81, skills:"Delivery, cash handling, local routes", why:"Reliable on local routes; smartphone use is basic."},
+    {name:"Sonu Verma", edu:"12th", exp:"1.0 yr", score:70, skills:"Bike, smartphone, fresher", why:"Keen fresher with a bike; route knowledge is still building."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<p class='note' style='margin:4px 0'>Showing <b>" + role + "</b>.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; Greater Noida</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for Resources Global Placement (RGP)";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>

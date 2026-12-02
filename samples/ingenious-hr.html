@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for Ingenious HR Solutions, Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf5ec;color:#241a08}
+  header{background:#78350f;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:27px;margin:8px 0 4px;line-height:1.2}
+  p.sub{color:#5c4a26;margin:0 0 14px;font-size:15px;max-width:720px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #e0d3b4;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#b45309}
+  .panel{background:#fff;border:1px solid #e4d9bd;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#5c4a26}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #e0d3b4;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#b45309;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .demo{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:start}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}}
+  ol.steps{margin:8px 0;padding-left:20px;font-size:14px;color:#5c4a26}
+  ol.steps li{margin-bottom:8px}
+  ol.steps b{color:#b45309}
+  .cand{border:1px solid #e4d9bd;border-radius:10px;padding:12px;margin-top:10px;background:#fffdf7}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#b45309}
+  .bar{height:8px;background:#ece2c8;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#b45309;border-radius:99px}
+  .tags{font-size:12px;color:#5c4a26}
+  .tags b{color:#241a08}
+  .note{font-size:12px;color:#7a6a44}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#7a6a44}
+  footer a{color:#b45309}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Ingenious HR Solutions</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <h1>Your JD in. A ranked shortlist out.</h1>
+  <p class="sub">A demo built for <b>Ingenious HR Solutions India Pvt Ltd, Noida</b> &mdash; matching that reads the CV, not just the keywords. Fill the brief on the left, score the sample CVs, and send the top three on WhatsApp.</p>
+  <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Noida &middot; Finance, marketing &amp; calling roles</span></div>
+  <div class="demo">
+    <div>
+      <div class="panel">
+        <h2>Employer brief &mdash; try it</h2>
+        <label for="role">Mandate (sample)</label>
+        <select id="role">
+          <option>Accountant &mdash; Noida</option>
+          <option>Digital Marketing Executive &mdash; Noida</option>
+          <option>Telecaller &mdash; Noida (Hindi/English)</option>
+        </select>
+        <label for="skills">Must-have skills</label>
+        <input id="skills" value="Tally, GST, Excel, invoicing">
+        <label for="exp">Experience needed</label>
+        <select id="exp"><option>0&ndash;2 years</option><option selected>2&ndash;4 years</option><option>4+ years</option></select>
+        <label for="openings">Openings</label>
+        <input id="openings" type="number" value="2" min="1" max="50">
+        <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><b>Employer fills the brief</b> &mdash; role, skills, experience, openings. One link per mandate.</li>
+          <li><b>The parser scores each CV</b> &mdash; and shows why, so you can defend the ranking to the client.</li>
+          <li><b>You forward the top three</b> on WhatsApp with the score attached &mdash; no file pile, no follow-up chase.</li>
+        </ol>
+        <p>CVs arrive through forms and WhatsApp today, and every one of them is opened and judged by hand. Good candidates wait; urgent mandates slip. This is the step that stops that.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Ranked shortlist</h2>
+      <p class="note">Demo scoring on sample CVs: skills match + experience fit + location.</p>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Ingenious HR Solutions India Pvt Ltd, Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "919319625449";
+var DATA = {
+  "Accountant \u2014 Noida": [
+    {name:"Ritu Agarwal", edu:"B.Com", exp:"4.5 yrs", score:93, skills:"Tally, GST, Excel", why:"Tally billing and GST returns handled independently for three years."},
+    {name:"Mohd. Arif", edu:"B.Com", exp:"2.8 yrs", score:88, skills:"Tally, invoicing, GST returns", why:"Strong on invoicing and returns; Excel reporting is good."},
+    {name:"Shreya Nair", edu:"M.Com", exp:"3.4 yrs", score:82, skills:"Excel, reconciliation, TDS", why:"Excellent on reconciliation; Tally is used, not owned."}
+  ],
+  "Digital Marketing Executive \u2014 Noida": [
+    {name:"Aditya Rao", edu:"BBA", exp:"2.5 yrs", score:90, skills:"SEO, Meta Ads, Canva", why:"Has run Meta campaigns with reporting; SEO is hands-on."},
+    {name:"Ishita Kapoor", edu:"B.Com", exp:"1.8 yrs", score:84, skills:"Instagram, content, Google Ads", why:"Strong on content and Instagram; Google Ads is basic."},
+    {name:"Varun Sethi", edu:"BCA", exp:"1.3 yrs", score:74, skills:"SEO basics, WordPress", why:"Knows the tools; campaign ownership is still early."}
+  ],
+  "Telecaller \u2014 Noida (Hindi/English)": [
+    {name:"Sunita Yadav", edu:"B.A.", exp:"3.0 yrs", score:89, skills:"Hindi/English calling, CRM, lead follow-up", why:"Three years of calling with CRM discipline; follow-ups are same-day."},
+    {name:"Imran Sheikh", edu:"12th", exp:"2.4 yrs", score:83, skills:"Hindi calling, data entry", why:"Confident Hindi caller; English scripts need support."},
+    {name:"Kavita Rani", edu:"B.Com", exp:"1.1 yrs", score:71, skills:"English calling, scheduling", why:"Pleasant on calls; objection handling is still learning."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<p class='note' style='margin:4px 0'>Showing <b>" + role + "</b>.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; Noida</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for Ingenious HR Solutions";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>

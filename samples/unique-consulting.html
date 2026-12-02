@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CV Triage Portal — demo for Unique Consulting Services, Noida | Signhify Studio</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fdf2f5;color:#2a0e18}
+  header{background:#4c0519;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  header b{font-size:17px} header span{font-size:12px;opacity:.85}
+  main{max-width:1020px;margin:0 auto;padding:18px}
+  h1{font-size:27px;margin:8px 0 4px;line-height:1.2}
+  p.sub{color:#6b3547;margin:0 0 14px;font-size:15px;max-width:720px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .pill{background:#fff;border:1px solid #eccdd6;border-radius:999px;padding:6px 12px;font-size:13px}
+  .pill b{color:#be123c}
+  .panel{background:#fff;border:1px solid #e9cdd6;border-radius:12px;padding:16px}
+  .panel h2{margin:0 0 8px;font-size:17px}
+  .panel p{font-size:14px;color:#6b3547}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid #eccdd6;border-radius:8px;font-size:14px;font-family:inherit}
+  .btn{display:inline-block;background:#be123c;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}}
+  .chat{background:#e7dfd3;border:1px solid #d8cfc0;border-radius:12px;padding:14px}
+  .chat .bubble{background:#d9fdd3;border-radius:10px 10px 4px 10px;padding:10px 12px;font-size:13px;max-width:92%;margin-left:auto;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+  .chat .bubble small{display:block;text-align:right;color:#667781;font-size:11px;margin-top:4px}
+  .chat .cap{font-size:12px;color:#6b5d4f;margin:0 0 10px}
+  .cand{border:1px solid #e9cdd6;border-radius:10px;padding:12px;margin-top:10px;background:#fffafa}
+  .cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cand .score{font-size:20px;font-weight:800;color:#be123c}
+  .bar{height:8px;background:#f3dfe5;border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:#be123c;border-radius:99px}
+  .tags{font-size:12px;color:#6b3547}
+  .tags b{color:#2a0e18}
+  .note{font-size:12px;color:#8a6a76}
+  .wa{display:inline-block;background:#25D366;color:#fff;border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid #e9cdd6;border-radius:10px;padding:12px;font-size:13px}
+  .step b{display:block;font-size:14px;margin-bottom:4px;color:#be123c}
+  footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#8a6a76}
+  footer a{color:#be123c}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Unique Consulting Services</b><span>Interactive demo &mdash; AI Employer Brief &amp; CV Triage Portal</span></header>
+<main>
+  <h1>Stop forwarding CVs on WhatsApp. Start sending shortlists.</h1>
+  <p class="sub">A demo built for <b>Unique Consulting Services, Noida</b> &mdash; the WhatsApp shortlist is the product, not the workaround. Try a sample mandate and see exactly what the client receives.</p>
+  <div class="pills"><span class="pill"><b>5-day</b> build</span><span class="pill">Fixed <b>&#8377;28,000</b> pilot</span><span class="pill">Noida &middot; Front office, healthcare &amp; data roles</span></div>
+  <div class="demo">
+    <div class="panel">
+      <h2>Employer brief &mdash; try it</h2>
+      <p>CVs and mandates still travel as forwarded messages and static forms. The client sees a pile of files; nobody sees a score. This intake changes what arrives.</p>
+      <label for="role">Mandate (sample)</label>
+      <select id="role">
+        <option>Front Desk Executive &mdash; Noida</option>
+        <option>Nurse (GNM) &mdash; Noida</option>
+        <option>Data Entry Operator &mdash; Noida</option>
+      </select>
+      <label for="skills">Must-have skills</label>
+      <input id="skills" value="Communication, MS Office, scheduling">
+      <label for="exp">Experience needed</label>
+      <select id="exp"><option>0&ndash;2 years</option><option selected>1&ndash;3 years</option><option>3+ years</option></select>
+      <label for="openings">Openings</label>
+      <input id="openings" type="number" value="2" min="1" max="50">
+      <p style="margin-top:14px"><button class="btn" id="scoreBtn" type="button">Score sample CVs &rarr;</button></p>
+      <div id="results"></div>
+    </div>
+    <div>
+      <div class="chat">
+        <p class="cap">What the client sees on WhatsApp &mdash; live preview, updates with the mandate:</p>
+        <div class="bubble" id="waPreview"></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 &middot; Brief comes in</b>The client fills the intake form &mdash; role, skills, experience, openings.</div>
+        <div class="step"><b>2 &middot; CVs ranked</b>Each CV is parsed and ranked against the brief, with the reason shown.</div>
+        <div class="step"><b>3 &middot; Shortlist out</b>The top three go out as one WhatsApp message &mdash; name, score, why.</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h2>What the fixed pilot includes</h2>
+    <p>Employer requirement intake &middot; AI resume parser &middot; WhatsApp candidate shortlist trigger &mdash; live in 5 days for a fixed &#8377;28,000. Built by Signhify Studio. This demo uses sample candidates; no client data is shown.</p>
+  </div>
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Unique Consulting Services, Noida &mdash; Dec 2026. Not affiliated with or endorsed by them.</footer>
+<script>
+var PHONE = "918920613944";
+var DATA = {
+  "Front Desk Executive \u2014 Noida": [
+    {name:"Kavya Joshi", edu:"BBA", exp:"2.3 yrs", score:90, skills:"Reception, scheduling, MS Office", why:"Has run a front desk solo; scheduling and calls are tidy."},
+    {name:"Nisha Rani", edu:"B.Com", exp:"1.7 yrs", score:85, skills:"Front desk, calls, Hindi/English", why:"Warm on calls in both languages; registers are kept well."},
+    {name:"Rahul Verma", edu:"B.A.", exp:"3.0 yrs", score:79, skills:"Visitor handling, registers, Excel", why:"Experienced with visitors; Excel is basic."}
+  ],
+  "Nurse (GNM) \u2014 Noida": [
+    {name:"Tanu Singh", edu:"GNM", exp:"2.8 yrs", score:92, skills:"Ward care, vitals, patient records", why:"Ward experience with clean records; vitals routine is solid."},
+    {name:"Priya Kumari", edu:"GNM", exp:"2.1 yrs", score:87, skills:"OPD, dressing, Hindi/English", why:"Good OPD and dressing work; ward nights are limited."},
+    {name:"Anjali Mishra", edu:"ANM", exp:"1.6 yrs", score:78, skills:"Basic care, records, day shift", why:"Careful with basics; GNM-level ward work is still ahead."}
+  ],
+  "Data Entry Operator \u2014 Noida": [
+    {name:"Mohit Sharma", edu:"B.Com", exp:"2.4 yrs", score:89, skills:"42 wpm, Excel, Hindi typing", why:"Fast and accurate; Hindi typing is a real plus here."},
+    {name:"Swati Verma", edu:"BCA", exp:"1.5 yrs", score:83, skills:"Data entry, email, MS Office", why:"Clean data entry and mail handling; speed is good."},
+    {name:"Nikhil Yadav", edu:"12th", exp:"1.0 yr", score:72, skills:"Typing 30 wpm, basic Excel", why:"Willing and careful; speed is below the brief for now."}
+  ]
+};
+function render(role, animate){
+  var box = document.getElementById("results");
+  if(animate){
+    box.innerHTML = "<p class='note'>Parsing 3 sample CVs against the brief&hellip;</p>";
+    setTimeout(function(){ render(role, false); }, 600);
+    return;
+  }
+  var list = DATA[role].slice().sort(function(a,b){ return b.score - a.score; });
+  var html = "<h2 style='font-size:17px;margin:14px 0 4px'>Ranked shortlist &mdash; " + role + "</h2><p class='note'>Demo scoring on sample CVs: skills match + experience fit + location.</p>";
+  list.forEach(function(c){
+    html += "<div class='cand'><div class='top'><div><b>" + c.name + "</b><br><span class='tags'>" + c.edu + " &middot; " + c.exp + " &middot; Noida</span></div><div class='score'>" + c.score + "%</div></div><div class='bar'><i style='width:" + c.score + "%'></i></div><div class='tags'><b>Fit:</b> " + c.skills + "</div><div class='tags' style='margin-top:4px'>" + c.why + "</div></div>";
+  });
+  var top = list.slice(0,3).map(function(c){ return c.name + " (" + c.score + "%)"; }).join(", ");
+  var msg = "Hi \u2014 shortlist for " + role + ": " + top + ". Full scored CVs in the portal. \u2014 Signhify Studio demo for Unique Consulting Services";
+  html += "<p style='margin-top:14px'><a class='wa' target='_blank' rel='noopener' href='https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg) + "'>Send this shortlist on WhatsApp &rarr;</a></p><p class='note'>Opens WhatsApp with the shortlist prefilled &mdash; nothing is sent until you tap send.</p>";
+  box.innerHTML = html;
+  var lines = list.map(function(c, i){ return (i+1) + ". " + c.name + " \u2014 " + c.score + "% match"; });
+  document.getElementById("waPreview").innerHTML = "<b>Shortlist: " + role + "</b><br>" + lines.join("<br>") + "<br>Full scored CVs in the portal.<br><small>Demo preview &middot; sample data</small>";
+}
+document.getElementById("scoreBtn").addEventListener("click", function(){
+  render(document.getElementById("role").value, true);
+});
+document.getElementById("role").addEventListener("change", function(){
+  render(document.getElementById("role").value, false);
+});
+render(document.getElementById("role").value, false);
+</script>
+</body>
+</html>
