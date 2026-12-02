@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Agent Deployment Board — demo for AidenAI | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fffbeb;color:#182019}
+ header{background:#b45309;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#b45309}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#b45309;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#b45309;border:1px solid #b45309}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#b45309}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#b45309;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#b45309;color:#fff;border-color:#b45309}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#b45309}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#b45309}
+ .tag{font-size:12px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#b45309;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; AidenAI</b><span>Interactive demo &mdash; Enterprise Agent Deployment Board</span></header>
+<main>
+
+<h1>Enterprise agent builds, tracked like a product — sprint by sprint.</h1>
+<p class="sub">A demo deployment board built for <b>AidenAI</b>. Open a sample build track — an agentic workflow, a RAG pipeline, or an enterprise dashboard — and see the sprint plan, the stack, and what ships at the end of two weeks. Sample plan data only.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$5,000–$12,000</b></span><span class="pill">RAG &middot; agents &middot; portals</span><span class="pill">Two-week sprints</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>AidenAI's $32M Series A announced 22 November 2026, led by A91 Partners, funding the AI Builder Platform and 1,000+ frontier AI engineers through the Builder Academy in Princeton and Hyderabad. Thirty-plus large enterprises already run live on the platform across six countries, and AidenAI is an OpenAI Select Partner. That scale creates build queues — the exact work Signhify takes as an overflow partner.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Scope</b>One build, one two-week sprint, one fixed quote.</div><div class="step"><b>2 &middot; Build</b>Weekly previews against your staging environment.</div><div class="step"><b>3 &middot; Hand over</b>Production-ready, documented, yours to run.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample build track.</p>
+<div class="row" id="tracks">
+<button class="chip on" data-t="Agentic workflow">Agentic workflow</button>
+<button class="chip" data-t="RAG pipeline">RAG pipeline</button>
+<button class="chip" data-t="Enterprise dashboard">Enterprise dashboard</button>
+</div>
+<div id="track"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>Overflow AI engineering for enterprise agent deployments: RAG, multi-model gateways, agentic workflows, Next.js/Supabase portals. Fixed quote $5,000–$12,000. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for AidenAI &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var T = {
+ "Agentic workflow": {stack:"LangChain · FastAPI · Next.js", w1:"Intake agent triages requests and drafts first replies", w2:"Human review queue + audit log; production handover", ship:"A workflow that triages, drafts and logs every enterprise request (sample plan)."},
+ "RAG pipeline": {stack:"pgvector · FastAPI · Next.js", w1:"Ingest + chunk + embed the enterprise knowledge base", w2:"Cited answers, eval set, and a feedback loop from failed turns", ship:"A RAG pipeline whose every answer carries its source (sample plan)."},
+ "Enterprise dashboard": {stack:"Next.js · Supabase · Recharts", w1:"Live usage, cost and quality metrics per deployment", w2:"Alerts, role-based views, and export for client reporting", ship:"A dashboard your enterprise clients can open themselves (sample plan)."}
+};
+function show(t){ var d=T[t]; document.getElementById("track").innerHTML =
+ "<h2 style='font-size:17px;margin:14px 0 4px'>"+t+"</h2>"+
+ "<p class='note'>Stack: <b>"+d.stack+"</b></p>"+
+ "<p style='font-size:14px'><b>Week 1:</b> "+d.w1+"</p>"+
+ "<p style='font-size:14px'><b>Week 2:</b> "+d.w2+"</p>"+
+ "<div class='card'><b>Ships at handover:</b> "+d.ship+"</div>"; }
+document.querySelectorAll("#tracks .chip").forEach(function(c){ c.addEventListener("click", function(){
+ document.querySelectorAll("#tracks .chip").forEach(function(x){x.classList.remove("on")}); c.classList.add("on");
+ show(c.getAttribute("data-t")); }); });
+show("Agentic workflow");
+
+</script>
+</body>
+</html>

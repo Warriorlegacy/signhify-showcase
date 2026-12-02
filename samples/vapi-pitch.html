@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Agent Call Simulator — demo for Vapi | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f9ff;color:#182019}
+ header{background:#0ea5e9;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#0ea5e9}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#0ea5e9;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#0ea5e9;border:1px solid #0ea5e9}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#0ea5e9}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#0ea5e9;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#0ea5e9}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#0ea5e9}
+ .tag{font-size:12px;font-weight:700;color:#0ea5e9;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#0ea5e9;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Vapi</b><span>Interactive demo &mdash; Voice Agent Call Simulator</span></header>
+<main>
+
+<h1>Voice agents that take the call — and hand over cleanly when they should.</h1>
+<p class="sub">A demo call simulator built for <b>Vapi</b>. Pick a sample inbound scenario, run the call, and watch the agent greet, resolve, and log the outcome. Sample transcripts only — no real calls are placed.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$5,000–$12,000</b></span><span class="pill">Voice-agent front-ends &middot; telephony</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>Vapi's $50M Series B in May 2026 at a $500M valuation, enterprise revenue up 10x, and agents crossing 1 billion calls handled. Amazon Ring moved 100% of inbound support calls to Vapi — voice AI is now core infrastructure, and the build queue behind it keeps growing. This simulator is the overflow build: voice-agent front-ends, telephony integrations and the production dashboards behind them.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Call arrives</b>The agent answers in under a second with the caller's context already loaded.</div><div class="step"><b>2 &middot; Resolve or route</b>Routine issues close on the call; the rest route with a full summary.</div><div class="step"><b>3 &middot; Logged</b>Every call lands in the dashboard with outcome, duration and transcript.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample inbound scenario, then run the call.</p>
+<label for="sc">Scenario (sample)</label>
+<select id="sc">
+<option>Appointment reschedule — dental clinic</option>
+<option>Order status — online retailer</option>
+<option>Password reset — SaaS support</option>
+</select>
+<p style="margin-top:14px"><button class="btn" id="callBtn" type="button">Run sample call &rarr;</button></p>
+<div id="log"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>Voice-agent front-ends &middot; telephony integrations &middot; RAG knowledge layers &middot; production call dashboards. Fixed quote $5,000–$12,000, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Vapi &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var CALLS = {
+ "Appointment reschedule — dental clinic": [["Agent","Hi, thanks for calling BrightSmile Dental. How can I help?"],["Caller","I need to move my Tuesday cleaning to Thursday."],["Agent","Thursday has 10:30 or 14:00 free. Which works for you?"],["Caller","10:30, please."],["Agent","Done — Thursday 10:30 is booked. A confirmation text is on its way."]],
+ "Order status — online retailer": [["Agent","Hi, this is Northwind support. What can I do for you?"],["Caller","Where is my order 88412?"],["Agent","It left the warehouse this morning and arrives Thursday by 6 pm. I can text you the tracking link."],["Caller","Yes please."],["Agent","Sent. Anything else?"],["Caller","That is all, thanks."]],
+ "Password reset — SaaS support": [["Agent","Hi, Acme support here. How can I help?"],["Caller","I am locked out of my account."],["Agent","I can send a reset link to the email on your account. Is it the one ending in @example.com?"],["Caller","Yes."],["Agent","Link sent — it is valid for 30 minutes."]]
+};
+function run(){ var sc=document.getElementById("sc").value; var lines=CALLS[sc]; var box=document.getElementById("log");
+ box.innerHTML="<p class='note'>Dialling&hellip; agent answering&hellip;</p>"; var i=0;
+ var t=setInterval(function(){ if(i>=lines.length){ clearInterval(t); box.innerHTML += "<div class='card'><b>Call outcome:</b> resolved by agent &middot; duration 1 min 12 sec (sample) &middot; transcript logged to dashboard.</div>"; return; }
+  var who=lines[i][0], txt=lines[i][1]; i++;
+  box.innerHTML += "<p style='font-size:14px;margin:6px 0'><b>"+who+":</b> "+txt+"</p>"; }, 700); }
+document.getElementById("callBtn").addEventListener("click", run); run();
+
+</script>
+</body>
+</html>

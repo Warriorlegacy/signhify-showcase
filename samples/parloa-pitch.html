@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Management Console — demo for Parloa | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0fdfa;color:#182019}
+ header{background:#0f766e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#0f766e}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#0f766e;border:1px solid #0f766e}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#0f766e}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#0f766e;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#0f766e;color:#fff;border-color:#0f766e}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#0f766e}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#0f766e}
+ .tag{font-size:12px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#0f766e;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Parloa</b><span>Interactive demo &mdash; AI Agent Management Console</span></header>
+<main>
+
+<h1>Every agent, every channel, one console — with the rollout queue in view.</h1>
+<p class="sub">A demo agent-management console built for <b>Parloa</b>. Filter the sample agent queue by channel, open an agent to see how it is performing, and see where deployment tooling takes the load off. Sample data only.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$5,000–$12,000</b></span><span class="pill">Voice &middot; chat agent modules</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>Parloa's $120M Series C in May 2025 at a $1B valuation, followed by a $350M Series D in January 2026 at $3B, with Allianz, Booking.com, SAP and Swiss Life as customers and a Deloitte Canada alliance signed in November 2026. The enterprise rollout queue behind the AI Agent Management Platform keeps growing — this console is the overflow build: voice-agent integrations, RAG knowledge layers and deployment tooling.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Deploy</b>An agent ships to voice and chat from one definition.</div><div class="step"><b>2 &middot; Watch</b>Resolution, escalation and tone are visible per agent.</div><div class="step"><b>3 &middot; Improve</b>Failed turns feed straight back into the knowledge layer.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Filter the sample agent queue, then click an agent.</p>
+<div class="row" id="flt">
+<button class="chip on" data-f="All">All channels</button>
+<button class="chip" data-f="Voice">Voice</button>
+<button class="chip" data-f="Chat">Chat</button>
+</div>
+<table><thead><tr><th>Agent (sample)</th><th>Channel</th><th>Resolved</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="det"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>Voice-agent integrations &middot; RAG knowledge layers &middot; deployment tooling &middot; agent dashboards. Fixed quote $5,000–$12,000, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Parloa &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var AGENTS = [
+ {n:"Claims intake — Allianz flow", c:"Voice", r:"87%", d:"Handles first-notice-of-loss calls end to end; 9% escalate to a human with the claim summary attached (sample)."},
+ {n:"Booking changes — travel desk", c:"Chat", r:"91%", d:"Rebooks and refunds inside chat; peak load handled without queue growth in the sample week."},
+ {n:"Policy questions — insurance", c:"Chat", r:"84%", d:"Answers from the policy knowledge base with a cited source on every reply (sample)."},
+ {n:"Payments & billing — retail bank", c:"Voice", r:"79%", d:"Resolves billing queries by voice; below-target turns are the address-change flow, now being retrained (sample)."},
+ {n:"Onboarding — enterprise HR", c:"Chat", r:"93%", d:"Guides new joiners through setup and routes document questions to HR with context (sample)."}
+];
+var cur="All";
+function render(){ var tb=document.getElementById("rows"); tb.innerHTML="";
+ AGENTS.filter(function(a){return cur==="All"||a.c===cur}).forEach(function(a){
+  var tr=document.createElement("tr"); tr.className="click";
+  tr.innerHTML="<td>"+a.n+"</td><td>"+a.c+"</td><td><b>"+a.r+"</b></td>";
+  tr.addEventListener("click", function(){ document.getElementById("det").innerHTML="<div class='card'><b>"+a.n+"</b><p style='margin:6px 0'>"+a.d+"</p></div>"; });
+  tb.appendChild(tr); }); }
+document.querySelectorAll("#flt .chip").forEach(function(c){ c.addEventListener("click", function(){
+ document.querySelectorAll("#flt .chip").forEach(function(x){x.classList.remove("on")}); c.classList.add("on");
+ cur=c.getAttribute("data-f"); render(); }); });
+render();
+
+</script>
+</body>
+</html>

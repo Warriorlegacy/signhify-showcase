@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobsite Digital-Twin Viewer — demo for OpenSpace | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#182019}
+ header{background:#ea580c;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#ea580c}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#ea580c;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#ea580c;border:1px solid #ea580c}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#ea580c}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#ea580c;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#ea580c;color:#fff;border-color:#ea580c}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#ea580c}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#ea580c}
+ .tag{font-size:12px;font-weight:700;color:#ea580c;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#ea580c;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; OpenSpace</b><span>Interactive demo &mdash; Jobsite Digital-Twin Viewer</span></header>
+<main>
+
+<h1>The whole jobsite, in the browser — capture, progress, and the AI layer on top.</h1>
+<p class="sub">A demo digital-twin viewer built for <b>OpenSpace</b>. Pick a sample jobsite zone and see capture coverage, progress against plan, and what the new AI layer flags. Sample project data only.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$6,000–$12,000</b></span><span class="pill">60 FPS WebGL twin viewers</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>OpenSpace covers 77B+ sq ft across 110,000+ projects in 131 countries. The Disperse acquisition and the September Waypoint launches — AI Autolocation 2.0, AI Walk-and-Talk voice capture, and an MCP-based agent ecosystem — move the product from capture into an AI layer for the whole jobsite. This viewer is the overflow build: 60 FPS WebGL twin viewers, voice-capture workflows and agent integrations.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Capture</b>360&deg; walks and drone passes land in the twin the same day.</div><div class="step"><b>2 &middot; Compare</b>Progress is measured against the plan, zone by zone.</div><div class="step"><b>3 &middot; Act</b>The AI layer flags what is behind and drafts the follow-up.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample zone of the demo tower project.</p>
+<div class="row" id="zones">
+<button class="chip on" data-z="Lobby &amp; Core">Lobby &amp; Core</button>
+<button class="chip" data-z="Level 4 — Offices">Level 4 — Offices</button>
+<button class="chip" data-z="Level 9 — Plant">Level 9 — Plant</button>
+<button class="chip" data-z="Roof &amp; Facade">Roof &amp; Facade</button>
+</div>
+<div id="zone"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>60 FPS 3D WebGL digital-twin viewers &middot; voice-capture workflows &middot; agent integrations. Fixed quote $6,000–$12,000, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for OpenSpace &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var Z = {
+ "Lobby & Core": {cov:98, prog:82, plan:80, flag:"On track. AI Autolocation matched 214 captures this week (sample)."},
+ "Level 4 — Offices": {cov:91, prog:64, plan:70, flag:"6 points behind plan — drywall on the east wing is the bottleneck (sample)."},
+ "Level 9 — Plant": {cov:87, prog:41, plan:45, flag:"4 points behind plan — ductwork delivery slipped two days (sample)."},
+ "Roof & Facade": {cov:76, prog:58, plan:55, flag:"Ahead of plan. Walk-and-Talk notes logged 12 snags, 9 already closed (sample)."}
+};
+function show(z){ var d=Z[z]; document.getElementById("zone").innerHTML =
+ "<h2 style='font-size:17px;margin:14px 0 4px'>"+z+"</h2>"+
+ "<p class='note'>Capture coverage: <b>"+d.cov+"%</b></p><div class='bar'><i style='width:"+d.cov+"%'></i></div>"+
+ "<p class='note'>Progress vs plan: <b>"+d.prog+"%</b> actual vs "+d.plan+"% planned</p><div class='bar'><i style='width:"+d.prog+"%'></i></div>"+
+ "<div class='card'><b>AI layer:</b> "+d.flag+"</div>"; }
+document.querySelectorAll("#zones .chip").forEach(function(c){ c.addEventListener("click", function(){
+ document.querySelectorAll("#zones .chip").forEach(function(x){x.classList.remove("on")}); c.classList.add("on");
+ show(c.getAttribute("data-z")); }); });
+show("Lobby & Core");
+
+</script>
+</body>
+</html>

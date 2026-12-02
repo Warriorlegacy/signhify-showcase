@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Scan Viewer & Client Portal — demo for Polycam | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0fdf4;color:#182019}
+ header{background:#15803d;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#15803d}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#15803d;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#15803d;border:1px solid #15803d}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#15803d}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#15803d;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#15803d;color:#fff;border-color:#15803d}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#15803d}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#15803d}
+ .tag{font-size:12px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#15803d;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Polycam</b><span>Interactive demo &mdash; 3D Scan Viewer & Client Portal</span></header>
+<main>
+
+<h1>Scans that good deserve viewers that match — open one from a link.</h1>
+<p class="sub">A demo scan viewer built for <b>Polycam</b>. Pick a sample captured space, switch between the 3D view and the floor plan, and see the measurements a client would get — no app install, no download.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$4,500–$9,500</b></span><span class="pill">60 FPS WebGL scan viewers</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>Polycam is the leading mobile 3D capture platform — LiDAR and photogrammetry from a phone, with free spatial capture for iPhone 13 and newer since January 2026, no LiDAR required. Enterprise plans add team libraries, floor plans, and CAD and point-cloud exports. Captures that good deserve browser viewers where clients explore a space, measure it, and share it from a link.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Capture</b>A phone scan becomes a shareable 3D space.</div><div class="step"><b>2 &middot; View</b>Clients explore and measure in the browser.</div><div class="step"><b>3 &middot; Share</b>One link — to the client, the contractor, the team.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample captured space, then switch views.</p>
+<label for="sp">Captured space (sample)</label>
+<select id="sp">
+<option>Loft apartment — living area</option>
+<option>Retail unit — ground floor</option>
+<option>Office floor — open plan</option>
+</select>
+<div class="row">
+<button class="btn" id="v3d" type="button">3D view</button>
+<button class="btn ghost" id="vfp" type="button">Floor plan</button>
+</div>
+<div id="spout"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>Browser-based 60 FPS WebGL viewers for Polycam scans &middot; AEC and real-estate client portals. Fixed quote $4,500–$9,500, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Polycam &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var SP = {
+ "Loft apartment — living area": {area:"84 m²", dims:"Living room 6.2 m × 4.8 m · ceiling 3.1 m", note:"Scan completed in 9 minutes on a phone (sample). Export: CAD + point cloud ready."},
+ "Retail unit — ground floor": {area:"142 m²", dims:"Sales floor 11.4 m × 9.6 m · storefront 7.2 m", note:"Floor plan auto-generated from the scan; fixture positions marked for the fit-out team (sample)."},
+ "Office floor — open plan": {area:"310 m²", dims:"Open plan 18.5 m × 12.0 m · 24 desks mapped", note:"Team library shared with facilities; measurements verified against the lease plan (sample)."}
+};
+var mode="3D view";
+function show(){ var s=document.getElementById("sp").value, d=SP[s];
+ document.getElementById("spout").innerHTML =
+ "<h2 style='font-size:17px;margin:14px 0 4px'>"+s+"</h2>"+
+ "<p class='note'>Viewing: <b>"+mode+"</b> &middot; Floor area: <b>"+d.area+"</b></p>"+
+ "<p style='font-size:14px'>"+d.dims+"</p>"+
+ "<div class='card'><b>Client note:</b> "+d.note+"</div>"; }
+document.getElementById("sp").addEventListener("change", show);
+document.getElementById("v3d").addEventListener("click", function(){ mode="3D view"; show(); });
+document.getElementById("vfp").addEventListener("click", function(){ mode="Floor plan"; show(); });
+show();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Concierge RAG Console — demo for Decagon | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f3ff;color:#182019}
+ header{background:#7c3aed;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#7c3aed}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#7c3aed;border:1px solid #7c3aed}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#7c3aed}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#7c3aed;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#7c3aed}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#7c3aed}
+ .tag{font-size:12px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#7c3aed;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Decagon</b><span>Interactive demo &mdash; AI Concierge RAG Console</span></header>
+<main>
+
+<h1>One concierge that answers like your best agent — on every channel.</h1>
+<p class="sub">A demo console built for <b>Decagon</b>. Ask a customer question the way it arrives — chat, email, voice or SMS — and see the RAG layer pull the answer from the knowledge base, with its source shown. Try the sample questions on the right.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$5,000–$12,000</b></span><span class="pill">Chat &middot; email &middot; voice &middot; SMS</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>Decagon's $250M Series D in January 2026 at a $4.5B valuation, agents already handling chat, email, voice and SMS for Substack, Eventbrite and Bilt, and the Decagon Voice launch with an open Partner Community — the enterprise rollout queue now exceeds what any in-house team can build alone. This console is the overflow build: a RAG knowledge layer and multi-model gateway your team ships as its own.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Ask once</b>The customer question arrives on any channel and is routed to the same knowledge layer.</div><div class="step"><b>2 &middot; Grounded answer</b>The RAG layer cites the source article, so the reply is checkable, not invented.</div><div class="step"><b>3 &middot; Human when needed</b>Low-confidence answers escalate to a human with the full context attached.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample customer question. Demo answers use sample knowledge-base entries.</p>
+<label for="q">Customer question (sample)</label>
+<select id="q">
+<option>Where is my refund? I returned the order last week.</option>
+<option>Can I change the delivery address on order 88412?</option>
+<option>Is the premium plan billed monthly or annually?</option>
+</select>
+<p style="margin-top:14px"><button class="btn" id="askBtn" type="button">Ask the concierge &rarr;</button></p>
+<div id="ans"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>RAG knowledge layer over your existing help content &middot; multi-model gateway &middot; voice-agent front-end &middot; escalation routing. Fixed quote $5,000–$12,000, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Decagon &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var KB = {
+ "Where is my refund? I returned the order last week.": {a:"Your refund was issued on the day the return reached the warehouse and takes 3–5 business days to appear on your card. I can see the return was received two days ago, so it should land by Friday.", s:"Help article: Returns & refunds — §2 (sample)", c:94},
+ "Can I change the delivery address on order 88412?": {a:"Yes — order 88412 is still in packing, so the address can be changed now. I have updated it to the address on your account. You will get a confirmation email within a few minutes.", s:"Help article: Delivery changes — §1 (sample)", c:91},
+ "Is the premium plan billed monthly or annually?": {a:"Premium is billed monthly by default, with an annual option that saves two months. You can switch in Billing &rarr; Plan, and the change applies from the next cycle.", s:"Help article: Plans & billing — §3 (sample)", c:97}
+};
+function ask(){ var q=document.getElementById("q").value; var r=KB[q];
+ var box=document.getElementById("ans"); box.innerHTML="<p class='note'>Checking the knowledge base&hellip;</p>";
+ setTimeout(function(){ box.innerHTML="<div class='card'><b>Concierge answer</b><p style='margin:6px 0'>"+r.a+"</p><p class='note'>Source: "+r.s+"</p><p style='margin:6px 0 0'>Grounded confidence: <b>"+r.c+"%</b></p><div class='bar'><i style='width:"+r.c+"%'></i></div><p class='note'>Below 80% this would escalate to a human agent with the full transcript.</p></div>"; },500); }
+document.getElementById("askBtn").addEventListener("click", ask); ask();
+
+</script>
+</body>
+</html>

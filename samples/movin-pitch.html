@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACIN Motion Viewer — demo for MOVIN | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fdf2f8;color:#182019}
+ header{background:#be185d;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#be185d}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#be185d;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#be185d;border:1px solid #be185d}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#be185d}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#be185d;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#be185d;color:#fff;border-color:#be185d}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#be185d}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#be185d}
+ .tag{font-size:12px;font-weight:700;color:#be185d;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#be185d;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; MOVIN Inc.</b><span>Interactive demo &mdash; TRACIN Motion Viewer</span></header>
+<main>
+
+<h1>TRACIN motion, replayed in the browser — scrub, pause, and embed anywhere.</h1>
+<p class="sub">A demo motion viewer built for <b>MOVIN Inc.</b> Press play to replay a sample markerless capture, scrub the timeline, and switch the view. No desktop app, no install — the capture plays from a link.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$2,200–$4,500</b></span><span class="pill">60 FPS WebGL motion viewers</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>MOVIN's &#8361;10B Series A on 3 November 2026, led by IMM Investment with Naver D2SF and Schmidt participating. TRACIN is real-time markerless full-body motion capture from a single LiDAR sensor at 60 fps, with on-device AI fusing LiDAR point clouds and vision — and TRACIN Stage brings the same capture to live shows and interactive exhibitions through a web-based GUI, streaming to Unreal, Unity, Notch and TouchDesigner. A browser viewer is the missing layer for those live-show clients.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Capture</b>TRACIN records full-body motion from one sensor — no suits, no markers.</div><div class="step"><b>2 &middot; Stream</b>Motion data flows to the show pipeline and to the web viewer.</div><div class="step"><b>3 &middot; Replay</b>Clients scrub, replay and embed the take from a link.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Sample capture: a performer takes a bow on stage (illustrative skeleton, not real TRACIN data).</p>
+<canvas id="cv" width="640" height="300"></canvas>
+<label for="scrub">Timeline — scrub the take</label>
+<input id="scrub" type="range" min="0" max="100" value="0">
+<div class="row">
+<button class="btn" id="playBtn" type="button">Play take &rarr;</button>
+<button class="btn ghost" id="viewBtn" type="button">Switch view: Front</button>
+</div>
+<p class="note" id="cap">Frame 0 / 100 — performer at rest.</p></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>60 FPS WebGL motion-data viewers &middot; interactive 3D web experiences for TRACIN live shows and exhibitions. Fixed quote $2,200–$4,500, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for MOVIN Inc. &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d"), t=0, playing=false, view="Front", timer=null;
+var CAPS=["Performer at rest.","Performer raises both arms.","Performer steps forward.","Performer bows to the audience.","Performer returns to rest."];
+function draw(){ ctx.clearRect(0,0,640,300); var s=t/100, cx=320, cy=150, amp=Math.sin(s*Math.PI*2)*40;
+ var flip = view==="Side" ? 0.45 : 1;
+ function P(x,y){ return [cx + x*flip, cy + y]; }
+ var head=P(0,-95), neck=P(0,-60), hip=P(0,10), lk=P(-28,70), rk=P(28,70), lf=P(-32,140), rf=P(32,140);
+ var lh=P(-70,-30+amp*0.4), rh=P(70,-30-amp*0.4), lhand=P(-95,10+amp), rhand=P(95,10-amp);
+ ctx.strokeStyle="#f472b6"; ctx.lineWidth=5; ctx.lineCap="round";
+ function line(a,b){ ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); }
+ line(head,neck); line(neck,hip); line(hip,lk); line(lk,lf); line(hip,rk); line(rk,rf);
+ line(neck,lh); line(lh,lhand); line(neck,rh); line(rh,rhand);
+ ctx.fillStyle="#fbcfe8"; ctx.beginPath(); ctx.arc(head[0],head[1],16,0,7); ctx.fill();
+ ctx.fillStyle="#fff"; ctx.font="13px system-ui"; ctx.fillText("TRACIN sample take — "+view+" view", 12, 24);
+ ctx.fillStyle="#94a3b8"; ctx.fillText("Illustrative skeleton — not real TRACIN capture data", 12, 286);
+ document.getElementById("cap").textContent="Frame "+t+" / 100 — "+CAPS[Math.min(4, Math.floor(s*5))];
+ document.getElementById("scrub").value=t; }
+document.getElementById("scrub").addEventListener("input", function(){ t=+this.value; playing=false; document.getElementById("playBtn").textContent="Play take →"; clearInterval(timer); draw(); });
+document.getElementById("playBtn").addEventListener("click", function(){ playing=!playing;
+ this.textContent = playing ? "Pause" : "Play take →";
+ if(playing){ timer=setInterval(function(){ t=(t+1)%101; draw(); if(t===0){playing=false; document.getElementById("playBtn").textContent="Play take →"; clearInterval(timer);} }, 40); }
+ else clearInterval(timer); });
+document.getElementById("viewBtn").addEventListener("click", function(){ view = view==="Front" ? "Side" : "Front"; this.textContent="Switch view: "+view; draw(); });
+draw();
+
+</script>
+</body>
+</html>

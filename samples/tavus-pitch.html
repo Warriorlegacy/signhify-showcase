@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversational Video Interface Demo — demo for Tavus | Signhify Studio | Signhify Studio</title>
+<style>
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#ecfeff;color:#182019}
+ header{background:#0e7490;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+ header b{font-size:17px} header span{font-size:12px;opacity:.88}
+ main{max-width:1020px;margin:0 auto;padding:18px}
+ h1{font-size:26px;margin:8px 0 4px;line-height:1.25}
+ p.sub{color:#4b5a56;margin:0 0 14px;font-size:15px}
+ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+ .pill{background:#fff;border:1px solid #ccd6d2;border-radius:999px;padding:6px 12px;font-size:13px}
+ .pill b{color:#0e7490}
+ .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+ @media(max-width:760px){.grid{grid-template-columns:1fr}}
+ .panel{background:#fff;border:1px solid #d8e0dd;border-radius:12px;padding:16px}
+ .panel h2{margin:0 0 8px;font-size:17px}
+ .panel p{font-size:14px;color:#4b5a56}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd8d4;border-radius:8px;font-size:14px;font-family:inherit}
+ .btn{display:inline-block;background:#0e7490;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:15px;cursor:pointer;font-weight:600}
+ .btn.ghost{background:#fff;color:#0e7490;border:1px solid #0e7490}
+ .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+ @media(max-width:760px){.steps{grid-template-columns:1fr}}
+ .step{background:#fff;border:1px solid #d8e0dd;border-radius:10px;padding:12px;font-size:13px}
+ .step b{display:block;font-size:14px;margin-bottom:4px;color:#0e7490}
+ .bar{height:8px;background:#e2e8e6;border-radius:99px;overflow:hidden;margin:8px 0}
+ .bar i{display:block;height:100%;background:#0e7490;border-radius:99px}
+ .note{font-size:12px;color:#6b7a76}
+ .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ .chip{border:1px solid #cbd8d4;background:#fbfdfc;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+ .chip.on{background:#0e7490;color:#fff;border-color:#0e7490}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td,th{border-bottom:1px solid #e2e8e6;padding:8px 6px;text-align:left;vertical-align:top}
+ tr.click{cursor:pointer} tr.click:hover{background:#f4f8f6}
+ .card{border:1px solid #d8e0dd;border-radius:10px;padding:12px;margin-top:10px;background:#fbfdfc;font-size:14px}
+ .card b{color:#0e7490}
+ footer{max-width:1020px;margin:0 auto;padding:0 18px 26px;font-size:12px;color:#6b7a76}
+ footer a{color:#0e7490}
+ .tag{font-size:12px;font-weight:700;color:#0e7490;text-transform:uppercase;letter-spacing:.06em}
+ canvas{width:100%;border:1px solid #d8e0dd;border-radius:10px;background:#0f172a}
+ .hot{position:absolute;width:22px;height:22px;border-radius:50%;background:#0e7490;color:#fff;border:2px solid #fff;font-size:12px;cursor:pointer;font-weight:700}
+ .scene{position:relative;height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1e3a5f,#0f172a 60%,#134e4a);border:1px solid #d8e0dd}
+ .scene .lbl{position:absolute;bottom:10px;left:12px;color:#fff;font-size:13px;opacity:.9}
+</style>
+</head>
+<body>
+<header><b>Signhify Studio &times; Tavus</b><span>Interactive demo &mdash; Conversational Video Interface Demo</span></header>
+<main>
+
+<h1>AI humans deserve front-ends that feel human — try one.</h1>
+<p class="sub">A demo front-end built for <b>Tavus</b>. Pick a sample replica and a language, then run a short scripted exchange to see how a Conversational Video Interface could sit inside a product page. Sample script only — no real video is generated.</p>
+<div class="pills"><span class="pill">Fixed quote <b>$5,000–$11,000</b></span><span class="pill">60 FPS WebGL front-ends</span><span class="pill">White-label delivery</span></div>
+<div class="grid">
+<div>
+<div class="panel"><h2>What we saw</h2><p>Tavus is the human-computing company behind the Conversational Video Interface and AI Human Studio — Phoenix-4.5 rendering, Raven-2 perception, Sparrow-2 conversation, 42 languages, and SOC 2 and HIPAA on enterprise plans, backed by Sequoia, Scale Venture Partners, Y Combinator and HubSpot. Those AI humans need front-ends that match them: interactive 3D scenes, embeddable demo experiences, and pages that show the conversation.</p></div>
+<div class="steps"><div class="step"><b>1 &middot; Meet</b>The replica greets the visitor by name and purpose.</div><div class="step"><b>2 &middot; Talk</b>A real-time conversation, in the visitor's language.</div><div class="step"><b>3 &middot; Convert</b>The exchange ends in a booked call or a started trial.</div></div>
+</div>
+<div class="panel"><h2>Try the demo</h2><p>Pick a sample replica and language, then start the exchange.</p>
+<label for="rep">Replica (sample)</label>
+<select id="rep"><option>Product specialist — Maya</option><option>Sales guide — Alex</option><option>Onboarding coach — Priya</option></select>
+<label for="lang">Language (sample)</label>
+<select id="lang"><option>English</option><option>Spanish</option><option>Hindi</option><option>French</option></select>
+<p style="margin-top:14px"><button class="btn" id="talkBtn" type="button">Start the exchange &rarr;</button></p>
+<div id="conv"></div></div>
+</div>
+<div class="panel" style="margin-top:14px"><h2>What the fixed quote covers</h2><p>60 FPS WebGL interactive front-ends and embeddable demo scenes for Tavus AI humans &middot; custom AI agent modules. Fixed quote $5,000–$11,000, delivered white-label. Built by Signhify Studio.</p></div>
+
+</main>
+<footer>Built by <a href="https://signhify.dpdns.org">Signhify Studio</a> &mdash; white-label 60 FPS 3D WebGL scenes and custom AI modules, fixed-quote builds. Portfolio: <a href="https://piyush-portfolio-ebon.vercel.app">piyush-portfolio-ebon.vercel.app</a><br>Concept demo prepared for Tavus &mdash; Dec 2026. Not affiliated with or endorsed by them. All example data on this page is sample data for the demo.</footer>
+<script>
+
+var EX = {
+ "Product specialist — Maya": [["Maya","Hi, I am Maya. Want a two-minute tour of the Conversational Video Interface?"],["Visitor","Yes — how does it work in my app?"],["Maya","You embed one component. Your users talk to a face, not a form — and every answer stays on your brand."]],
+ "Sales guide — Alex": [["Alex","Hi, I am Alex. Are you evaluating AI humans for sales or support?"],["Visitor","Sales — can it book meetings?"],["Alex","Yes. I qualify, I answer objections, and I book straight into your team's calendar."]],
+ "Onboarding coach — Priya": [["Priya","Hi, I am Priya. New here? I will walk you through setup in about three minutes."],["Visitor","Sounds good — where do I start?"],["Priya","First, pick your replica. I will stay on screen while you set it up."]]
+};
+function talk(){ var r=document.getElementById("rep").value, l=document.getElementById("lang").value;
+ var lines=EX[r], box=document.getElementById("conv");
+ box.innerHTML="<p class='note'>Connecting replica&hellip; language: "+l+" (sample — scripted text, no video generated)</p>"; var i=0;
+ var t=setInterval(function(){ if(i>=lines.length){ clearInterval(t); box.innerHTML += "<div class='card'><b>Exchange outcome:</b> visitor booked a 15-minute call (sample). The same flow can end in a trial signup or a handoff to your sales team.</div>"; return; }
+  box.innerHTML += "<p style='font-size:14px;margin:6px 0'><b>"+lines[i][0]+":</b> "+lines[i][1]+"</p>"; i++; }, 800); }
+document.getElementById("talkBtn").addEventListener("click", talk); talk();
+
+</script>
+</body>
+</html>
